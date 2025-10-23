@@ -1,0 +1,7 @@
+# 忽略PaddleOCR-VL-0.9B目录下的所有.model和.safetensors文件
+PaddleOCR-VL-0.9B/*.model
+PaddleOCR-VL-0.9B/*.safetensors
+
+# 忽略PP-DocLayout2目录下的所有.pdmodel和.pdiparams文件
+PP-DocLayout2/*.pdmodel
+PP-DocLayout2/*.pdiparams
