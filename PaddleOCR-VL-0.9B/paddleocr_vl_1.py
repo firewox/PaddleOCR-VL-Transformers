@@ -13,6 +13,7 @@ if model_dir not in sys.path:
 from modeling_paddleocr_vl import PaddleOCRVLForConditionalGeneration
 from processing_paddleocr_vl import PaddleOCRVLProcessor
 from image_processing import SiglipImageProcessor
+from configuration_paddleocr_vl import PaddleOCRVLConfig
 from transformers import Qwen2TokenizerFast  # 明确类名，非 AutoTokenizer
 
 
@@ -29,6 +30,38 @@ def run_demo():
     
     model_dir = r"d:\05_modelscope_models\PaddlePaddle\PaddleOCR-VL\PaddleOCR-VL-0.9B"
     test_image_path = r"d:\05_modelscope_models\test_image.png"
+    
+    # 加载模型配置（新增）
+    print("步骤0: 加载模型配置...")
+    step0_start = time.time()
+    
+    # 从模型目录加载配置
+    config = PaddleOCRVLConfig.from_pretrained(model_dir)
+    
+    # 打印关键配置信息
+    print(f"模型配置信息:")
+    print(f"  - 词汇表大小: {config.vocab_size}")
+    print(f"  - 隐藏层维度: {config.hidden_size}")
+    print(f"  - 层数: {config.num_hidden_layers}")
+    print(f"  - 注意力头数: {config.num_attention_heads}")
+    print(f"  - 最大位置编码: {config.max_position_embeddings}")
+    print(f"  - 图像token ID: {config.image_token_id}")
+    print(f"  - 视频token ID: {config.video_token_id}")
+    
+    # 视觉配置信息
+    if hasattr(config, 'vision_config'):
+        vision_config = config.vision_config
+        print(f"  - 视觉配置:")
+        print(f"    - 隐藏层维度: {vision_config.hidden_size}")
+        print(f"    - 层数: {vision_config.num_hidden_layers}")
+        print(f"    - 注意力头数: {vision_config.num_attention_heads}")
+        print(f"    - 图像大小: {vision_config.image_size}")
+        print(f"    - 补丁大小: {vision_config.patch_size}")
+        print(f"    - 空间合并大小: {vision_config.spatial_merge_size}")
+        print(f"    - 时间补丁大小: {vision_config.temporal_patch_size}")
+    
+    step0_time = time.time() - step0_start
+    print(f"✓ 步骤0完成，耗时: {step0_time:.3f}秒\n")
 
     # 设备与精度
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -41,7 +74,7 @@ def run_demo():
     
     tokenizer = Qwen2TokenizerFast.from_pretrained(model_dir, use_fast=True)
     image_processor = SiglipImageProcessor.from_pretrained(model_dir)
-    processor = PaddleOCRVLProcessor(image_processor=image_processor, tokenizer=tokenizer)
+    processor = PaddleOCRVLProcessor(image_processor=image_processor, tokenizer=tokenizer, config=config)
     
     step1_time = time.time() - step1_start
     print(f"✓ 步骤1完成，耗时: {step1_time:.3f}秒\n")
@@ -52,6 +85,7 @@ def run_demo():
     
     model = PaddleOCRVLForConditionalGeneration.from_pretrained(
         model_dir,
+        config=config,  # 使用加载的配置
         torch_dtype=torch_dtype,
     ).to(device)
     model.eval()
@@ -192,10 +226,32 @@ def run_demo():
     print(f"纯推理时间 (步骤5):            {inference_time:.3f}秒")
     print(f"模型加载时间 (步骤1+2):        {step1_time + step2_time:.3f}秒")
     print("=" * 60)
-    # ... existing code ...
+    print("\n最终统计摘要")
+    print("=" * 60)
+    print(f"总执行时间: {total_time:.3f}秒")
+    print(f"模型加载时间: {step1_time + step2_time:.3f}秒 ({((step1_time + step2_time)/total_time)*100:.1f}%)")
+    print(f"输入处理时间: {step3_time + step4_time:.3f}秒 ({((step3_time + step4_time)/total_time)*100:.1f}%)")
+    print(f"模型推理时间: {inference_time:.3f}秒 ({(inference_time/total_time)*100:.1f}%)")
+    print(f"输出解码时间: {step6_time:.3f}秒 ({(step6_time/total_time)*100:.1f}%)")
+    print(f"\n推理性能:")
+    print(f"  - 平均推理时间: {avg_inference_time:.3f}秒")
+    print(f"  - 最快推理时间: {min_inference_time:.3f}秒")
+    print(f"  - 最慢推理时间: {max_inference_time:.3f}秒")
+    print(f"  - 时间标准差: {std_dev:.3f}秒")
+    print(f"  - 变异系数: {(std_dev/avg_inference_time)*100:.1f}%")
+    print(f"\n模型配置信息:")
+    print(f"  - 词汇表大小: {model.config.vocab_size}")
+    print(f"  - 隐藏层维度: {model.config.hidden_size}")
+    print(f"  - 层数: {model.config.num_hidden_layers}")
+    print(f"  - 注意力头数: {model.config.num_attention_heads}")
+    print(f"\n模型识别结果:")
+    print(f"  - 输入图像: {test_image_path}")
+    print(f"  - 识别文本: {texts[0]}")
+    print(f"  - 推理次数: {num_runs}")
+    print(f"  - 设备: {device}")
+    print(f"  - 数据类型: {torch_dtype}")
+    print("=" * 60)
 
 
 if __name__ == "__main__":
-    # ... existing code ...
     run_demo()
-    # ... existing code ...
