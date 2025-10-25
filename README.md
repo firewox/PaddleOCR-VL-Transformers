@@ -147,14 +147,23 @@ pip install torch torchvision transformers pillow numpy safetensors
 
 ### 第一步：下载模型
 
+**方式一：从 ModelScope 下载（推荐）**
 ```bash
-# 模型文件已包含在 PaddleOCR-VL-0.9B/ 目录中
-# 主要文件包括：
-# - model.safetensors: 模型权重
-# - config.json: 模型配置
-# - tokenizer.json: 分词器配置
-# - preprocessor_config.json: 图像预处理器配置
+ 访问 ModelScope 模型页面下载完整模型
+ 链接：https://www.modelscope.cn/models/PaddlePaddle/PaddleOCR-VL/summary
+ 点击"下载模型"按钮获取完整模型文件
 ```
+```
+
+**模型文件结构：**
+下载后的模型文件包含：
+- `model.safetensors`: 模型权重文件
+- `config.json`: 模型配置文件
+- `tokenizer.json`: 分词器配置
+- `preprocessor_config.json`: 图像预处理器配置
+- `generation_config.json`: 生成配置
+
+**注意：** 请将下载的模型文件放置在 `PaddleOCR-VL-0.9B/` 目录中
 
 ### 第二步：运行 Demo
 
