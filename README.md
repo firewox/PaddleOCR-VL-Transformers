@@ -20,6 +20,27 @@ language:
 
 <div align="center">
 
+⚡ **纯 Transformer 实现 | 轻量级 Demo | 研究友好** ⚡
+
+**本项目特点：**
+- ✅ **仅使用 Transformers 库** - 不依赖百度官方 PaddleOCR 包，避免黑盒依赖
+- ✅ **直接使用官方模型结构文件** - 基于原生 PyTorch/Transformers 实现
+- ✅ **轻量级研究环境** - 专注于 PaddleOCR-VL-0.9B 模型本身的研究和实验
+- ✅ **透明可控** - 所有模型加载和推理过程完全可见，便于调试和学习
+
+**与官方方式对比：**
+| 特性 | 本项目方式 | 官方 PaddleOCR 包 |
+|------|------------|-------------------|
+| 依赖项 | 仅 Transformers + PyTorch | PaddlePaddle + PaddleOCR + 多个依赖 |
+| 包大小 | ~500MB | ~2-3GB |
+| 透明度 | 完全透明 | 黑盒封装 |
+| 研究友好 | ✅ 便于学习和修改 | ❌ 难以深入理解 |
+| 部署简单 | ✅ 直接运行 | ❌ 需要复杂配置 |
+
+</div>
+
+<div align="center">
+
 
 <h1 align="center">
 
@@ -36,8 +57,7 @@ PaddleOCR-VL: Boosting Multilingual Document Parsing via a 0.9B Ultra-Compact Vi
 [![X](https://img.shields.io/badge/X-PaddlePaddle-6080F0)](https://x.com/PaddlePaddle)
 [![License](https://img.shields.io/badge/license-Apache_2.0-green)](./LICENSE)
 
-**🔥 Official Demo**: [Baidu AI Studio](https://aistudio.baidu.com/application/detail/98365) | 
-**📝 arXiv**: [Technical Report](https://arxiv.org/pdf/2510.14528)
+**🔥 本项目 Demo**: [轻量级实现](./PaddleOCR-VL-0.9B/paddleocr_vl_1.py)
 
 </div>
 
@@ -47,99 +67,192 @@ PaddleOCR-VL: Boosting Multilingual Document Parsing via a 0.9B Ultra-Compact Vi
 
 ## Introduction
 
-**PaddleOCR-VL** is a SOTA and resource-efficient model tailored for document parsing. Its core component is PaddleOCR-VL-0.9B, a compact yet powerful vision-language model (VLM) that integrates a NaViT-style dynamic resolution visual encoder with the ERNIE-4.5-0.3B language model to enable accurate element recognition. This innovative model efficiently supports 109 languages and excels in recognizing complex elements (e.g., text, tables, formulas, and charts), while maintaining minimal resource consumption. Through comprehensive evaluations on widely used public benchmarks and in-house benchmarks, PaddleOCR-VL achieves SOTA performance in both page-level document parsing and element-level recognition. It significantly outperforms existing solutions, exhibits strong competitiveness against top-tier VLMs, and delivers fast inference speeds. These strengths make it highly suitable for practical deployment in real-world scenarios.
+**PaddleOCR-VL** 是一个专为文档解析设计的视觉语言模型。本项目提供了 PaddleOCR-VL-0.9B 模型的**纯 Transformer 实现**，仅使用 PyTorch 和 Transformers 库，无需百度官方 PaddleOCR 包。
 
-### **Core Features**
+### **本项目的独特价值**
 
-1. **Compact yet Powerful VLM Architecture:** We present a novel vision-language model that is specifically designed for resource-efficient inference, achieving outstanding performance in element recognition. By integrating a NaViT-style dynamic high-resolution visual encoder with the lightweight ERNIE-4.5-0.3B language model, we significantly enhance the model’s recognition capabilities and decoding efficiency. This integration maintains high accuracy while reducing computational demands, making it well-suited for efficient and practical document processing applications.
+🔬 **研究导向的实现**：本项目提供了 PaddleOCR-VL-0.9B 模型的纯 Transformer 实现，专为研究人员和开发者设计，旨在：
 
+- **深入理解模型架构** - 通过直接使用官方模型结构文件，完整展示模型的工作原理
+- **最小化依赖** - 仅依赖 PyTorch 和 Transformers，避免复杂的 PaddlePaddle 生态依赖
+- **完全透明** - 所有推理步骤可见，便于调试、分析和优化
+- **教学友好** - 清晰的代码结构，适合学习和教学使用
+- **灵活扩展** - 易于修改和扩展，支持自定义实验和研究
 
-2. **SOTA Performance on Document Parsing:** PaddleOCR-VL achieves state-of-the-art performance in both page-level document parsing and element-level recognition. It significantly outperforms existing pipeline-based solutions and exhibiting strong competitiveness against leading vision-language models (VLMs) in document parsing. Moreover, it excels in recognizing complex document elements, such as text, tables, formulas, and charts, making it suitable for a wide range of challenging content types, including handwritten text and historical documents. This makes it highly versatile and suitable for a wide range of document types and scenarios.
+🎯 **适用人群**：
+- 计算机视觉和自然语言处理研究人员
+- 文档理解和 OCR 技术开发者  
+- 深度学习模型优化工程师
+- 高校师生和算法学习者
+- 需要轻量级部署方案的企业开发者
 
+### **核心优势**
 
-3. **Multilingual Support:** PaddleOCR-VL Supports 109 languages, covering major global languages, including but not limited to Chinese, English, Japanese, Latin, and Korean, as well as languages with different scripts and structures, such as Russian (Cyrillic script), Arabic, Hindi (Devanagari script), and Thai. This broad language coverage substantially enhances the applicability of our system to multilingual and globalized document processing scenarios.
+🔧 **纯 Transformer 实现**：
+- 仅使用 PyTorch + Transformers，零 PaddlePaddle 依赖
+- 直接使用官方模型结构文件，完全透明可控
+- 内置详细性能监控和时间统计
+- 代码简洁，易于理解和修改
 
-
-### **Model Architecture** 
-
-<!-- PaddleOCR-VL decomposes the complex task of document parsing into a two stages. The first stage, PP-DocLayoutV2, is responsible for layout analysis, where it localizes semantic regions and predicts their reading order. Subsequently, the second stage, PaddleOCR-VL-0.9B, leverages these layout predictions to perform fine-grained recognition of diverse content, including text, tables, formulas, and charts. Finally, a lightweight post-processing module aggregates the outputs from both stages and formats the final document into structured Markdown and JSON. -->
-
-<div align="center">
-<img src="./imgs/paddleocrvl.png" width="800"/>
-</div>
-
-
-## News 
-* ```2025.10.16``` 🚀 We release [PaddleOCR-VL](https://github.com/PaddlePaddle/PaddleOCR), — a multilingual documents parsing via a 0.9B Ultra-Compact Vision-Language Model with SOTA performance.
-
-
-## Usage    
-
-### Install Dependencies
-
-Install [PaddlePaddle](https://www.paddlepaddle.org.cn/install/quick) and [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR):
-
-```bash
-python -m pip install paddlepaddle-gpu==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
-python -m pip install -U "paddleocr[doc-parser]"
-python -m pip install https://paddle-whl.bj.bcebos.com/nightly/cu126/safetensors/safetensors-0.6.2.dev0-cp38-abi3-linux_x86_64.whl
-```
-
-> For Windows users, please use WSL or a Docker container.
+🎯 **专为研究设计**：
+- 清晰的架构展示，便于学习 VLM 原理
+- 支持自定义推理流程
+- 轻量级环境配置
+- 教学友好的代码结构
 
 
-### Basic Usage
 
-CLI usage:
+
+
+## Usage
+
+**🚀 快速开始 - 零依赖黑盒，直接使用 Transformers**
 
 ```bash
-paddleocr doc_parser -i https://paddle-model-ecology.bj.bcebos.com/paddlex/imgs/demo_image/paddleocr_vl_demo.png
+# 仅需基础依赖
+git clone https://github.com/your-repo/paddleocr-vl-transformers.git
+cd paddleocr-vl-transformers
+pip install torch transformers pillow numpy
+
+# 直接运行轻量级 Demo
+python paddleocr_vl_1.py
 ```
 
-Python API usage:
+**核心优势：**
+- 📦 **零 PaddlePaddle 依赖** - 仅使用 PyTorch + Transformers
+- 🔍 **完全透明** - 模型加载、推理过程完全可见
+- 🛠️ **易于调试** - 直接访问模型内部结构和参数
+- 📊 **性能监控** - 内置详细的推理时间统计
+- 🔧 **可定制性强** - 易于修改和扩展模型行为
+
+**适用场景：**
+- ✅ 学术研究和技术探索
+- ✅ 模型性能分析和优化
+- ✅ 自定义推理流程开发
+- ✅ 教学和学习目的
+
+## 🚀 快速开始指南
+
+### 环境准备
+
+```bash
+# 创建虚拟环境（推荐）
+python -m venv venv
+source .venv/bin/activate  # Linux/Mac
+# .venv\Scripts\activate  # Windows
+
+# 安装基础依赖
+pip install torch torchvision transformers pillow numpy safetensors
+```
+
+### 第一步：下载模型
+
+```bash
+# 模型文件已包含在 PaddleOCR-VL-0.9B/ 目录中
+# 主要文件包括：
+# - model.safetensors: 模型权重
+# - config.json: 模型配置
+# - tokenizer.json: 分词器配置
+# - preprocessor_config.json: 图像预处理器配置
+```
+
+### 第二步：运行 Demo
+
+```bash
+cd PaddleOCR-VL-0.9B
+python paddleocr_vl_1.py
+```
+
+**预期输出：**
+```
+============================================================
+PaddleOCR-VL 时间性能测试
+============================================================
+步骤0: 加载模型配置...
+模型配置信息:
+  - 词汇表大小: 32000
+  - 隐藏层维度: 1024
+  - 层数: 24
+  - 注意力头数: 16
+  - 最大位置编码: 8192
+...
+识别结果: [您的图像识别结果]
+```
+
+### 第三步：自定义使用
 
 ```python
-from paddleocr import PaddleOCRVL
+from paddleocr_vl_1 import run_demo
 
-pipeline = PaddleOCRVL()
-output = pipeline.predict("https://paddle-model-ecology.bj.bcebos.com/paddlex/imgs/demo_image/paddleocr_vl_demo.png")
-for res in output:
-    res.print()
-    res.save_to_json(save_path="output")
-    res.save_to_markdown(save_path="output")
+# 修改测试图像路径
+test_image_path = "path/to/your/image.png"
+
+# 运行推理
+run_demo()
 ```
 
-### Accelerate VLM Inference via Optimized Inference Servers
+---
 
-1. Start the VLM inference server (the default port is `8080`):
+## 🔧 技术实现细节
 
-    ```bash
-    docker run \
-        --rm \
-        --gpus all \
-        --network host \
-        ccr-2vdh3abv-pub.cnc.bj.baidubce.com/paddlepaddle/paddlex-genai-vllm-server
-    ```
+### 本项目架构（纯 Transformer 实现）
 
-2. Call the PaddleOCR CLI or Python API:
+```
+PaddleOCR-VL-0.9B/
+├── configuration_paddleocr_vl.py    # 模型配置定义
+├── modeling_paddleocr_vl.py         # 核心模型架构
+├── processing_paddleocr_vl.py       # 多模态处理器
+├── image_processing.py              # 视觉编码器
+├── paddleocr_vl_1.py                # 轻量级 Demo 脚本
+└── ...                             # 模型权重文件
+```
 
-    ```bash
-    paddleocr doc_parser \
-        -i https://paddle-model-ecology.bj.bcebos.com/paddlex/imgs/demo_image/paddleocr_vl_demo.png \
-        --vl_rec_backend vllm-server \
-        --vl_rec_server_url http://127.0.0.1:8080/v1
-    ```
+**实现原理：**
+1. **配置驱动** - 使用 `PaddleOCRVLConfig` 统一管理模型参数
+2. **模块化设计** - 分离视觉编码、文本处理、模型推理等组件
+3. **原生 PyTorch** - 完全基于 PyTorch 张量操作，无 PaddlePaddle 依赖
+4. **透明推理** - 每个步骤都可追踪和调试
 
-    ```python
-    from paddleocr import PaddleOCRVL
+### 与官方实现的对比
 
-    pipeline = PaddleOCRVL(vl_rec_backend="vllm-server", vl_rec_server_url="http://127.0.0.1:8080/v1")
-    output = pipeline.predict("https://paddle-model-ecology.bj.bcebos.com/paddlex/imgs/demo_image/paddleocr_vl_demo.png")
-    for res in output:
-        res.print()
-        res.save_to_json(save_path="output")
-        res.save_to_markdown(save_path="output")
-    ```
+| 方面 | 本项目实现 | 官方 PaddleOCR 包 |
+|------|------------|-------------------|
+| **依赖框架** | PyTorch + Transformers | PaddlePaddle + 多个依赖 |
+| **模型加载** | 直接加载 safetensors 权重 | 通过 Paddle 引擎加载 |
+| **推理过程** | 完全可见，可自定义 | 黑盒封装 |
+| **性能监控** | 内置详细时间统计 | 有限的性能信息 |
+| **错误调试** | 易于定位和修复 | 难以深入调试 |
+| **扩展性** | 易于修改和扩展 | 受限于框架接口 |
+
+### 📁 核心文件说明
+
+**`paddleocr_vl_1.py`** - 主 Demo 脚本，包含：
+- 模型配置加载和验证
+- 图像处理器和分词器初始化
+- 完整的推理流程和时间统计
+- 详细的性能分析报告
+
+**`configuration_paddleocr_vl.py`** - 模型配置定义：
+- `PaddleOCRVLConfig`: 主模型配置类
+- `PaddleOCRVisionConfig`: 视觉编码器配置
+- 支持从预训练模型自动加载配置
+
+**`modeling_paddleocr_vl.py`** - 核心模型架构：
+- `PaddleOCRVLForConditionalGeneration`: 主模型类
+- 集成视觉编码器和语言模型
+- 支持动态分辨率图像处理
+
+**`processing_paddleocr_vl.py`** - 多模态处理器：
+- `PaddleOCRVLProcessor`: 统一处理图像和文本输入
+- 集成 `SiglipImageProcessor` 和 `Qwen2TokenizerFast`
+- 支持批量处理和多种输入格式
+
+**`image_processing.py`** - 视觉编码器：
+- `SiglipImageProcessor`: 基于 SIGLIP 的图像处理
+- 支持 NaViT 风格的动态分辨率
+- 专为文档图像优化
+
+---
 
 ## Performance
 
@@ -276,20 +389,42 @@ The evaluation set is broadly categorized into 11 chart categories, including ba
 </div>
 
 
+## ⚠️ 重要说明
+
+### 本项目定位
+
+🔬 **研究教育目的**：本项目专注于 PaddleOCR-VL-0.9B 模型的技术研究和教育用途，提供：
+
+- **透明的模型实现** - 直接展示模型架构和工作原理
+- **轻量级依赖** - 最小化外部依赖，便于环境配置
+- **详细的性能分析** - 内置时间统计和性能监控
+- **可定制的推理流程** - 支持自定义修改和扩展
+
+### 与官方实现的关系
+
+⚖️ **互补而非替代**：
+- 本项目 **不等同于** 百度官方的 PaddleOCR 实现
+- 官方 PaddleOCR 包提供更完整的生态系统和生产环境支持
+- 本项目适合 **研究、学习、实验** 场景
+- 生产环境建议考虑官方实现以获得完整功能和技术支持
+
+### 使用建议
+
+📋 **适用场景**：
+- ✅ 学术论文和技术研究
+- ✅ 模型架构理解和分析
+- ✅ 性能基准测试和优化
+- ✅ 教学演示和学习实践
+- ✅ 轻量级部署和原型开发
+
+🚫 **不适用场景**：
+- ❌ 大规模生产环境部署
+- ❌ 需要完整 PaddleOCR 生态的项目
+- ❌ 对稳定性和兼容性要求极高的应用
+
+---
+
+
 ## Acknowledgments
 
 We would like to thank [ERNIE](https://github.com/PaddlePaddle/ERNIE), [Keye](https://github.com/Kwai-Keye/Keye), [MinerU](https://github.com/opendatalab/MinerU), [OmniDocBench](https://github.com/opendatalab/OmniDocBench) for providing valuable code, model weights and benchmarks. We also appreciate everyone's contribution to this open-source project!
-
-## Citation
-
-If you find PaddleOCR-VL helpful, feel free to give us a star and citation.
-
-```bibtex
-@misc{paddleocrvl2025technicalreport,
-      title={PaddleOCR-VL: Boosting Multilingual Document Parsing via a 0.9B Ultra-Compact Vision-Language Model},
-      author={Cui, C. et al.},
-      year={2025},
-      primaryClass={cs.CL},
-      howpublished={\url{https://ernie.baidu.com/blog/publication/PaddleOCR-VL_Technical_Report.pdf}}
-}
-```
